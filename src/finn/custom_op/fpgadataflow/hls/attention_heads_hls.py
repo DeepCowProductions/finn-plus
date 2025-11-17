@@ -276,7 +276,11 @@ class MergeMultiHeads_hls(  # noqa: Class name does not follow
         node = self.onnx_node
         # Input data is stored in numpy files in the code generation dictionary
         code_gen_dir = self.get_nodeattr("code_gen_dir_cppsim")
-
+        # check if number of inputs matches number of heads
+        assert len(node.input) == self.heads, \
+            "Number of inputs does not match number of heads" \
+            f", len(node.input)={len(node.input)}, heads={self.heads}, self.num_inputs={self.num_inputs}"
+            
         # Enumerate the node outputs
         for i, name in enumerate(node.input):
             # Get the input out of the execution context
@@ -285,7 +289,7 @@ class MergeMultiHeads_hls(  # noqa: Class name does not follow
             # Validate the shape of the input
             assert inp.shape == self.get_normal_input_shape(ind=i), \
                 f"Input shape mismatch for {name}, inp.shape={inp.shape}, " \
-                f"expected={self.get_normal_input_shape(ind=i)}"
+                f"expected={self.get_normal_input_shape(ind=i)}, self.num_inputs={self.num_inputs}"
             # Reshape the input into folded form
             inp = inp.reshape(self.get_folded_input_shape(ind=i))
             # Save the folded inputs to file to be used by simulation

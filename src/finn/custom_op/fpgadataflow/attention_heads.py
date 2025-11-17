@@ -540,7 +540,11 @@ class MergeMultiHeads(HWCustomOp):
         io_dict = {
             "inputs": {}, "outputs": {"out": []}
         }
-
+        # Validate number of inputs compared to number of heads
+        assert len(node.input) == self.heads, \
+            "Number of inputs does not match number of heads" \
+            f", len(node.input)={len(node.input)}, heads={self.heads}, self.num_inputs={self.num_inputs}"
+        
         # Enumerate the node inputs
         for i, name in enumerate(node.input):
             # Get the input out of the execution context
@@ -548,7 +552,8 @@ class MergeMultiHeads(HWCustomOp):
             inp = context[name]
             # Validate the shape of the input
             assert inp.shape == self.get_normal_input_shape(ind=i), \
-                f"Input shape mismatch for {name}"
+                f"Input shape mismatch for {name}, inp.shape={inp.shape}, " \
+                f"expected={self.get_normal_input_shape(ind=i)}, self.num_inputs={self.num_inputs}"
             # Reshape the input into folded form
             inp = inp.reshape(self.get_folded_input_shape(ind=i))
             # Path to store the intermediate input in numpy format
