@@ -821,9 +821,6 @@ class UnrollMultiHeadAttention(Transformation):
                     # Insert the new node into the graph
                     graph.node.insert(index + i + 1, attention)
                     
-                    new_attr = oh.make_attribute("my_heads2", 43)
-                    model.graph.node[index + i + 1].attribute.append(new_attr)
-                    
                 # Insert the new slice and merge nodes into the graph
                 for i, n in enumerate([split0, split1, split2, merge0]):
                     # Insert the new node into the graph at index offset by
