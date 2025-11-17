@@ -812,11 +812,19 @@ class UnrollMultiHeadAttention(Transformation):
                     # Connect the output of the attention replica to the input
                     # of the new merge operator
                     attention.output[0] = merge0.input[i]
-                    # Insert the new node into the graph
-                    graph.node.insert(index + i + 1, attention)
+                    
                     # Each unrolled attention operator implements one attention
                     # head
-                    getCustomOp(attention).set_nodeattr("Heads", 1)
+                    attention_node = getCustomOp(attention)
+                    attention_node.set_nodeattr("Heads", 1)
+                    attention_node.set_nodeattr("my_heads", 42)
+                
+                    # Insert the new node into the graph
+                    graph.node.insert(index + i + 1, attention)
+                    
+                    new_attr = oh.make_attribute("my_heads2", 43)
+                    model.graph.node[index + i + 1].attribute.append(new_attr)
+                    
                 # Insert the new slice and merge nodes into the graph
                 for i, n in enumerate([split0, split1, split2, merge0]):
                     # Insert the new node into the graph at index offset by
