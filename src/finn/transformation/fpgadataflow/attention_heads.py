@@ -817,7 +817,6 @@ class UnrollMultiHeadAttention(Transformation):
                     # head
                     attention_node = getCustomOp(attention)
                     attention_node.set_nodeattr("Heads", 1)
-                    attention_node.set_nodeattr("my_heads", 42)
                 
                     # Insert the new node into the graph
                     graph.node.insert(index + i + 1, attention)
