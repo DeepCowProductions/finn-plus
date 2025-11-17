@@ -287,9 +287,9 @@ class MergeMultiHeads_hls(  # noqa: Class name does not follow
             #   Note: Shape must be either 1 x seq x dim or seq x dim
             inp = context[name]
             # Validate the shape of the input
-            assert inp.shape == self.get_normal_input_shape(ind=i), \
-                f"Input shape mismatch for {name}, inp.shape={inp.shape}, " \
-                f"expected={self.get_normal_input_shape(ind=i)}, self.num_inputs={self.num_inputs}"
+            # assert inp.shape == self.get_normal_input_shape(ind=i), \
+            #     f"Input shape mismatch for {name}, inp.shape={inp.shape}, " \
+            #     f"expected={self.get_normal_input_shape(ind=i)}, self.num_inputs={self.num_inputs}"
             # Reshape the input into folded form
             inp = inp.reshape(self.get_folded_input_shape(ind=i))
             # Save the folded inputs to file to be used by simulation

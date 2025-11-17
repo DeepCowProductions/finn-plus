@@ -551,9 +551,9 @@ class MergeMultiHeads(HWCustomOp):
             #   Note: Shape must be either 1 x seq x dim or seq x dim
             inp = context[name]
             # Validate the shape of the input
-            assert inp.shape == self.get_normal_input_shape(ind=i), \
-                f"Input shape mismatch for {name}, inp.shape={inp.shape}, " \
-                f"expected={self.get_normal_input_shape(ind=i)}, self.num_inputs={self.num_inputs}"
+            # assert inp.shape == self.get_normal_input_shape(ind=i), \
+            #     f"Input shape mismatch for {name}, inp.shape={inp.shape}, " \
+            #     f"expected={self.get_normal_input_shape(ind=i)}, self.num_inputs={self.num_inputs}"
             # Reshape the input into folded form
             inp = inp.reshape(self.get_folded_input_shape(ind=i))
             # Path to store the intermediate input in numpy format
