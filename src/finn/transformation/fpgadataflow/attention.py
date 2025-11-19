@@ -145,7 +145,7 @@ class InferScaledDotProductAttention(Transformation):
                 # @formatter:off
                 assert model.get_tensor_shape(transpose.input[0]) == [
                     kh, kl, ke
-                ]
+                ], f"Transpose input shape mismatch at {transpose.name}, expected {(kh, kl, ke)}, got {model.get_tensor_shape(transpose.input[0])}"
                 # @formatter:on
                 # Collect the input tensors to the attention operation, i.e.,
                 # the query, key and value tensors
